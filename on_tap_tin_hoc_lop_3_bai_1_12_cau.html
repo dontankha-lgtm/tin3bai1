@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Ôn tập Tin học lớp 3 – Bài 1 (12 câu)</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f4f8ff; padding:20px; }
+h1 { color:#1a4fd8; text-align:center; }
+.question { background:#ffffff; padding:15px; margin:15px 0; border-radius:10px; }
+button { padding:10px 25px; font-size:16px; border-radius:8px; cursor:pointer; margin-right:10px; }
+#result { font-size:18px; font-weight:bold; margin-top:20px; }
+</style>
+</head>
+<body>
+
+<h1>ÔN TẬP TIN HỌC LỚP 3 – BÀI 1</h1>
+
+<form id="quiz">
+
+<div class="question">
+<b>1. Máy tính dùng để làm gì?</b><br>
+<input type="radio" name="q1" value="a"> A. Nấu ăn<br>
+<input type="radio" name="q1" value="b"> B. Học tập và làm việc<br>
+<input type="radio" name="q1" value="c"> C. Trồng cây
+</div>
+
+<div class="question">
+<b>2. Thiết bị nào dùng để nhập dữ liệu?</b><br>
+<input type="radio" name="q2" value="a"> A. Màn hình<br>
+<input type="radio" name="q2" value="b"> B. Chuột<br>
+<input type="radio" name="q2" value="c"> C. Loa
+</div>
+
+<div class="question">
+<b>3. Thiết bị nào hiển thị hình ảnh?</b><br>
+<input type="radio" name="q3" value="a"> A. Bàn phím<br>
+<input type="radio" name="q3" value="b"> B. Màn hình<br>
+<input type="radio" name="q3" value="c"> C. Micro
+</div>
+
+<div class="question">
+<b>4. Chuột là thiết bị nhập dữ liệu.</b><br>
+<input type="radio" name="q4" value="d"> Đúng
+<input type="radio" name="q4" value="s"> Sai
+</div>
+
+<div class="question">
+<b>5. Màn hình là thiết bị nhập dữ liệu.</b><br>
+<input type="radio" name="q5" value="d"> Đúng
+<input type="radio" name="q5" value="s"> Sai
+</div>
+
+<div class="question">
+<b>6. Ghép đúng: Chuột →</b>
+<select name="q6">
+<option value="">---</option>
+<option value="n">Thiết bị nhập</option>
+<option value="x">Thiết bị xuất</option>
+</select>
+</div>
+
+<div class="question">
+<b>7. Ghép đúng: Loa →</b>
+<select name="q7">
+<option value="">---</option>
+<option value="x">Thiết bị xuất</option>
+<option value="n">Thiết bị nhập</option>
+</select>
+</div>
+
+<div class="question">
+<b>8. Đâu là thiết bị nhập dữ liệu?</b><br>
+<input type="checkbox" name="q8" value="chuot"> Chuột<br>
+<input type="checkbox" name="q8" value="banphim"> Bàn phím<br>
+<input type="checkbox" name="q8" value="manhinh"> Màn hình
+</div>
+
+<div class="question">
+<b>9. Thiết bị dùng để gõ chữ là:</b><br>
+<input type="text" name="q9">
+</div>
+
+<div class="question">
+<b>10. Khi sử dụng máy tính, em cần:</b><br>
+<input type="radio" name="q10" value="a"> A. Ngồi đúng tư thế<br>
+<input type="radio" name="q10" value="b"> B. Ngồi rất gần màn hình<br>
+<input type="radio" name="q10" value="c"> C. Vừa ăn vừa dùng máy
+</div>
+
+<div class="question">
+<b>11. Thiết bị nào dùng để nghe âm thanh?</b><br>
+<input type="radio" name="q11" value="a"> A. Chuột<br>
+<input type="radio" name="q11" value="b"> B. Loa<br>
+<input type="radio" name="q11" value="c"> C. Bàn phím
+</div>
+
+<div class="question">
+<b>12. Em nên làm gì để bảo vệ mắt khi dùng máy tính?</b><br>
+<input type="radio" name="q12" value="a"> A. Ngồi xa màn hình hợp lý<br>
+<input type="radio" name="q12" value="b"> B. Nhìn sát màn hình<br>
+<input type="radio" name="q12" value="c"> C. Dùng máy liên tục nhiều giờ
+</div>
+
+<button type="button" onclick="submitQuiz()">Nộp bài</button>
+<button type="button" onclick="resetQuiz()">Làm lại</button>
+</form>
+
+<p id="result"></p>
+
+<script>
+function submitQuiz() {
+let score = 0;
+if(document.querySelector('input[name="q1"]:checked')?.value=="b") score++;
+if(document.querySelector('input[name="q2"]:checked')?.value=="b") score++;
+if(document.querySelector('input[name="q3"]:checked')?.value=="b") score++;
+if(document.querySelector('input[name="q4"]:checked')?.value=="d") score++;
+if(document.querySelector('input[name="q5"]:checked')?.value=="s") score++;
+if(document.querySelector('select[name="q6"]').value=="n") score++;
+if(document.querySelector('select[name="q7"]').value=="x") score++;
+let q8c = document.querySelectorAll('input[name="q8"]:checked');
+if(q8c.length==2) score++;
+if(document.querySelector('input[name="q9"]').value.toLowerCase().includes("bàn phím")) score++;
+if(document.querySelector('input[name="q10"]:checked')?.value=="a") score++;
+if(document.querySelector('input[name="q11"]:checked')?.value=="b") score++;
+if(document.querySelector('input[name="q12"]:checked')?.value=="a") score++;
+
+document.getElementById("result").innerHTML =
+"Em đạt: " + score + "/12 điểm";
+}
+
+function resetQuiz() {
+document.getElementById("quiz").reset();
+document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
